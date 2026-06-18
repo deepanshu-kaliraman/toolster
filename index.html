@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toolster - Free Online Tools</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- QR CODE -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <!-- jsPDF (SAFE VERSION) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- PDF LIB (SAFE CDN FIX) -->
+    <script src="https://cdn.jsdelivr.net/npm/pdf-lib/dist/pdf-lib.min.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1>Toolster</h1>
+        <p>All Your Online Tools In One Place</p>
+    </header>
+
+    <div class="tools-container">
+
+        <div class="tool-card" onclick="showResume()">
+📄 Resume Builder
+</div>
+
+        <div class="tool-card" onclick="showQR()">
+🔳 QR Generator
+</div>
+
+        <div class="tool-card" onclick="showAge()">
+🎂 Age Calculator
+</div>
+
+        <div class="tool-card" onclick="showEMI()">
+💰 EMI Calculator
+</div>
+
+        <div class="tool-card" onclick="openImageCompressor()">
+  <h2>Image Compressor</h2>
+  </div>
+
+        <div class="tool-card" onclick="openBGRemover()">
+✂️ Background Remover
+</div>
+
+        <div class="tool-card" onclick="showImageToPDF()">
+📷 Image To PDF
+</div>
+
+        <div class="tool-card" onclick="showPDFMerger()">
+📚 PDF Merger
+</div>
+
+        <div class="tool-card" onclick="showWordToPDF()">
+📝 Word To PDF
+</div>
+
+    </div>
+<div id="tool-content">
+
+    <h2>Welcome To Toolster</h2>
+
+    <p>Select any tool from above to start.</p>
+
+</div>
+<script src="script.js"></script> 
+<script>
+function compressImage() {
+  const input = document.getElementById("imageInput");
+  const quality = document.getElementById("quality").value;
+  const canvas = document.getElementById("canvas");
+  const downloadLink = document.getElementById("downloadLink");
+
+  if (!input.files[0]) {
+    alert("Please select an image first!");
+    return;
+  }
+
+  const file = input.files[0];
+  const reader = new FileReader();
+
+  reader.readAsDataURL(file);
+
+  reader.onload = function(event) {
+    const img = new Image();
+    img.src = event.target.result;
+
+    img.onload = function() {
+      canvas.width = img.width;
+      canvas.height = img.height;
+
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0);
+
+      const compressedData = canvas.toDataURL("image/jpeg", quality);
+
+      downloadLink.href = compressedData;
+      downloadLink.style.display = "inline-block";
+      downloadLink.innerText = "Download Compressed Image";
+    }
+  }
+}
+</script>
+<div id="imageCompressorBox" style="display:none; padding:20px; border-top:1px solid #ccc;">
+
+  <h2>Image Compressor Tool</h2>
+
+  <input type="file" id="imageInput" accept="image/*">
+
+  <br><br>
+
+  <label>Quality (0.1 - 1)</label>
+  <input type="range" id="quality" min="0.1" max="1" step="0.1" value="0.7">
+
+  <br><br>
+
+  <button onclick="compressImage()">Compress Image</button>
+
+  <br><br>
+
+  <canvas id="canvas" style="display:none;"></canvas>
+
+  <a id="downloadLink" style="display:none;" download="compressed.jpg">
+    Download Image
+  </a>
+
+  <br><br>
+
+  <button onclick="closeImageCompressor()">Close</button>
+
+</div>
+</body>
+</html>
